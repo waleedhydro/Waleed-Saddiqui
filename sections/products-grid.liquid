@@ -1,0 +1,677 @@
+<style>
+/* ===== Product Showcase Grid ===== */
+.psg-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.psg-heading {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.psg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .psg-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile stays 2 columns (2x2) as requested — no 1-column breakpoint */
+
+.psg-block {
+  position: relative;
+}
+
+.psg-block-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f2f2f2;
+}
+
+.psg-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.psg-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+  padding: 12px;
+}
+
+/* Plus icon button */
+.psg-plus-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  color: #111;
+  transition: transform 0.15s ease;
+}
+
+.psg-plus-btn:hover {
+  transform: scale(1.08);
+}
+
+/* Per-block icon position (settable per block) */
+.psg-plus-btn.pos-top-right { top: 12px; right: 12px; left: auto; bottom: auto; }
+.psg-plus-btn.pos-top-left { top: 12px; left: 12px; right: auto; bottom: auto; }
+.psg-plus-btn.pos-bottom-right { bottom: 12px; right: 12px; top: auto; left: auto; }
+.psg-plus-btn.pos-bottom-left { bottom: 12px; left: 12px; top: auto; right: auto; }
+
+/* ===== Modal ===== */
+.psg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 16px;
+}
+
+.psg-modal-overlay[hidden] {
+  display: none;
+}
+
+.psg-modal {
+  background: #fff;
+  border-radius: 4px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 32px;
+}
+
+.psg-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+  z-index: 2;
+}
+
+.psg-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+}
+
+@media (max-width: 560px) {
+  .psg-modal-body { grid-template-columns: 1fr; }
+}
+
+.psg-modal-image {
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f2f2f2;
+  aspect-ratio: 1 / 1;
+}
+
+.psg-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#psg-modal-title {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.psg-modal-price {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.psg-modal-description {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0 0 22px;
+}
+
+.psg-modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.psg-option-group label.psg-option-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #111;
+}
+
+/* Tab-style selector (e.g. Color) */
+.psg-option-tabs {
+  display: flex;
+  width: 100%;
+}
+
+.psg-option-tab {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-left: none;
+  background: #fff;
+  padding: 12px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #111;
+  text-align: center;
+}
+
+.psg-option-tab:first-child {
+  border-left: 1px solid #ddd;
+}
+
+.psg-option-tab.selected {
+  border: 1px solid #111;
+  border-left: 4px solid #2f5fd6;
+  font-weight: 600;
+}
+
+.psg-option-tab.selected ~ .psg-option-tab {
+  border-left: 1px solid #ddd;
+}
+
+.psg-option-tab.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Dropdown-style selector (e.g. Size) */
+.psg-option-select-wrap {
+  position: relative;
+}
+
+.psg-option-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 12px 36px 12px 12px;
+  font-size: 14px;
+  color: #111;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.psg-option-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #333;
+  border-bottom: 1.5px solid #333;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.psg-add-to-cart {
+  width: 100%;
+  padding: 14px 18px;
+  background: #111;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.psg-add-to-cart[disabled] {
+  cursor: not-allowed;
+}
+
+.psg-add-to-cart svg {
+  flex-shrink: 0;
+}
+
+.psg-modal-error {
+  color: #c0392b;
+  font-size: 13px;
+  margin: 8px 0;
+}
+</style>
+
+<section class="psg-section" id="psg-{{ section.id }}">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="psg-heading">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+
+  <div class="psg-grid">
+    {%- for block in section.blocks -%}
+      {%- assign product = block.settings.product -%}
+      <div class="psg-block" {{ block.shopify_attributes }}>
+
+        {%- comment -%} Always use the product's own image — no separate block image setting {%- endcomment -%}
+        <div class="psg-block-image">
+          {%- if product -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 800 }}"
+              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+              loading="lazy"
+              width="{{ product.featured_image.width }}"
+              height="{{ product.featured_image.height }}"
+            >
+
+            {%- comment -%} Plus icon only renders when a product is connected {%- endcomment -%}
+            <button
+              type="button"
+              class="psg-plus-btn pos-{{ block.settings.icon_position | default: 'top-right' }}"
+              data-block-id="{{ block.id }}"
+              aria-label="Quick view {{ product.title | escape }}"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            {%- comment -%} Product JSON embedded per block for the JS to read.
+              Built manually (instead of `product | json`) because Shopify's
+              default `product.options` only returns option NAMES, not values. {%- endcomment -%}
+            <script type="application/json" id="psg-product-data-{{ block.id }}">
+              {
+                "id": {{ product.id | json }},
+                "title": {{ product.title | json }},
+                "description": {{ product.description | strip_html | truncatewords: 30 | json }},
+                "featured_image": {{ product.featured_image | image_url: width: 800 | json }},
+                "price": {{ product.price | json }},
+                "options": [
+                  {%- for option in product.options_with_values -%}
+                    {
+                      "name": {{ option.name | json }},
+                      "values": {{ option.values | json }}
+                    }{%- unless forloop.last -%},{%- endunless -%}
+                  {%- endfor -%}
+                ],
+                "variants": [
+                  {%- for variant in product.variants -%}
+                    {
+                      "id": {{ variant.id | json }},
+                      "title": {{ variant.title | json }},
+                      "available": {{ variant.available | json }},
+                      "price": {{ variant.price | json }},
+                      "option1": {{ variant.option1 | json }},
+                      "option2": {{ variant.option2 | json }},
+                      "option3": {{ variant.option3 | json }},
+                      "featured_image": {%- if variant.featured_image -%}{ "src": {{ variant.featured_image | image_url: width: 800 | json }} }{%- else -%}null{%- endif -%}
+                    }{%- unless forloop.last -%},{%- endunless -%}
+                  {%- endfor -%}
+                ]
+              }
+            </script>
+          {%- else -%}
+            <div class="psg-placeholder">Product not set</div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{%- comment -%} ============ Quick View Modal (single, reused for all blocks) ============ {%- endcomment -%}
+<div class="psg-modal-overlay" id="psg-modal-overlay" hidden>
+  <div class="psg-modal" role="dialog" aria-modal="true" aria-labelledby="psg-modal-title">
+    <button type="button" class="psg-modal-close" id="psg-modal-close" aria-label="Close">&times;</button>
+
+    <div class="psg-modal-body">
+      <div class="psg-modal-image">
+        <img id="psg-modal-img" src="" alt="">
+      </div>
+
+      <div class="psg-modal-info">
+        <h3 id="psg-modal-title"></h3>
+        <p class="psg-modal-price" id="psg-modal-price"></p>
+        <p class="psg-modal-description" id="psg-modal-description"></p>
+
+        <div class="psg-modal-options" id="psg-modal-options"></div>
+
+        <p class="psg-modal-error" id="psg-modal-error" hidden>This variant is unavailable.</p>
+
+        <button type="button" class="psg-add-to-cart" id="psg-add-to-cart" disabled>
+          <span id="psg-add-to-cart-label">Add to cart</span>
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <path d="M1 6H17M17 6L12 1M17 6L12 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var overlay = document.getElementById('psg-modal-overlay');
+  var closeBtn = document.getElementById('psg-modal-close');
+  var modalImg = document.getElementById('psg-modal-img');
+  var modalTitle = document.getElementById('psg-modal-title');
+  var modalPrice = document.getElementById('psg-modal-price');
+  var modalDescription = document.getElementById('psg-modal-description');
+  var optionsWrap = document.getElementById('psg-modal-options');
+  var addBtn = document.getElementById('psg-add-to-cart');
+  var addBtnLabel = document.getElementById('psg-add-to-cart-label');
+  var errorMsg = document.getElementById('psg-modal-error');
+
+  var currentProduct = null;
+  var selectedOptions = []; // e.g. ["Blue", null]  (null = not yet chosen, e.g. Size)
+
+  /* An option renders as a dropdown (like Size) instead of tabs when it's
+     named "size" or has many values. Tune this if your store's options differ. */
+  function isDropdownOption(option) {
+    return option.name.toLowerCase().indexOf('size') !== -1 || option.values.length > 5;
+  }
+
+  /* ---------- Open / Close ---------- */
+
+  function openModal(product) {
+    currentProduct = product;
+
+    var firstVariant = product.variants[0];
+
+    selectedOptions = product.options.map(function (opt, i) {
+      if (isDropdownOption(opt)) {
+        // Dropdown-type options start unselected, matching "Choose your size"
+        return null;
+      }
+      return firstVariant ? firstVariant['option' + (i + 1)] : opt.values[0];
+    });
+
+    renderModal();
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    currentProduct = null;
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeModal();
+  });
+
+  /* ---------- Render modal contents ---------- */
+
+  function findMatchingVariant() {
+    if (selectedOptions.indexOf(null) !== -1) return null;
+    return currentProduct.variants.find(function (variant) {
+      return currentProduct.options.every(function (opt, i) {
+        return variant['option' + (i + 1)] === selectedOptions[i];
+      });
+    });
+  }
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  function renderModal() {
+    modalTitle.textContent = currentProduct.title;
+    modalDescription.textContent = currentProduct.description || '';
+    modalDescription.hidden = !currentProduct.description;
+
+    var variant = findMatchingVariant();
+
+    // Image
+    var imageSrc = (variant && variant.featured_image && variant.featured_image.src)
+      ? variant.featured_image.src
+      : currentProduct.featured_image;
+    modalImg.src = imageSrc || '';
+    modalImg.alt = currentProduct.title;
+
+    // Price
+    modalPrice.textContent = variant ? formatMoney(variant.price) : formatMoney(currentProduct.price);
+
+    // Options
+    optionsWrap.innerHTML = '';
+    currentProduct.options.forEach(function (option, optionIndex) {
+      var group = document.createElement('div');
+      group.className = 'psg-option-group';
+
+      var label = document.createElement('label');
+      label.className = 'psg-option-label';
+      label.textContent = option.name;
+      group.appendChild(label);
+
+      if (isDropdownOption(option)) {
+        var selectWrap = document.createElement('div');
+        selectWrap.className = 'psg-option-select-wrap';
+
+        var select = document.createElement('select');
+        select.className = 'psg-option-select';
+
+        var placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Choose your ' + option.name.toLowerCase();
+        placeholder.disabled = true;
+        placeholder.selected = selectedOptions[optionIndex] === null;
+        select.appendChild(placeholder);
+
+        option.values.forEach(function (value) {
+          var opt = document.createElement('option');
+          opt.value = value;
+          opt.textContent = value;
+          if (selectedOptions[optionIndex] === value) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        select.addEventListener('change', function () {
+          selectedOptions[optionIndex] = select.value || null;
+          renderModal();
+        });
+
+        selectWrap.appendChild(select);
+        group.appendChild(selectWrap);
+      } else {
+        var tabsWrap = document.createElement('div');
+        tabsWrap.className = 'psg-option-tabs';
+
+        option.values.forEach(function (value) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'psg-option-tab';
+          btn.textContent = value;
+
+          if (selectedOptions[optionIndex] === value) {
+            btn.classList.add('selected');
+          }
+
+          // Check if this value combination has any available variant
+          var testOptions = selectedOptions.slice();
+          testOptions[optionIndex] = value;
+          var possibleVariant = currentProduct.variants.find(function (v) {
+            return currentProduct.options.every(function (o, i) {
+              return testOptions[i] === null ? true : v['option' + (i + 1)] === testOptions[i];
+            });
+          });
+          if (!possibleVariant) {
+            btn.classList.add('disabled');
+          }
+
+          btn.addEventListener('click', function () {
+            selectedOptions[optionIndex] = value;
+            renderModal();
+          });
+
+          tabsWrap.appendChild(btn);
+        });
+
+        group.appendChild(tabsWrap);
+      }
+
+      optionsWrap.appendChild(group);
+    });
+
+    // Add to cart button state
+    errorMsg.hidden = true;
+
+    if (variant && variant.available) {
+      addBtn.disabled = false;
+      addBtnLabel.textContent = 'Add to cart';
+      addBtn.dataset.variantId = variant.id;
+    } else if (variant && !variant.available) {
+      addBtn.disabled = true;
+      addBtnLabel.textContent = 'Sold out';
+      errorMsg.hidden = false;
+    } else {
+      addBtn.disabled = true;
+      addBtnLabel.textContent = 'Add to cart';
+      delete addBtn.dataset.variantId;
+    }
+  }
+
+  /* ---------- Add to cart ---------- */
+
+  addBtn.addEventListener('click', function () {
+    var variantId = addBtn.dataset.variantId;
+    if (!variantId) return;
+
+    addBtn.disabled = true;
+    addBtnLabel.textContent = 'Adding...';
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: variantId, quantity: 1 })
+    })
+      .then(function (res) {
+        if (!res.ok) return res.json().then(function (err) { throw err; });
+        return res.json();
+      })
+      .then(function () {
+        // Go straight to the cart page instead of showing an inline message
+        window.location.href = '/cart';
+      })
+      .catch(function () {
+        addBtnLabel.textContent = 'Add to cart';
+        addBtn.disabled = false;
+        errorMsg.textContent = 'Could not add to cart. Please try again.';
+        errorMsg.hidden = false;
+      });
+  });
+
+  /* ---------- Wire up plus icons ---------- */
+
+  document.querySelectorAll('.psg-plus-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var blockId = btn.dataset.blockId;
+      var dataEl = document.getElementById('psg-product-data-' + blockId);
+      if (!dataEl) return;
+
+      try {
+        var product = JSON.parse(dataEl.textContent);
+        openModal(product);
+      } catch (e) {
+        console.error('Product Showcase Grid: could not parse product data', e);
+      }
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product Showcase Grid",
+  "tag": "section",
+  "class": "psg-wrapper",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the Look"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_block",
+      "name": "Product Block",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Plus icon position",
+          "options": [
+            { "value": "top-right", "label": "Top right" },
+            { "value": "top-left", "label": "Top left" },
+            { "value": "bottom-right", "label": "Bottom right" },
+            { "value": "bottom-left", "label": "Bottom left" }
+          ],
+          "default": "top-right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase Grid",
+      "blocks": [
+        { "type": "product_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}
