@@ -1,5 +1,3 @@
-
-
 <style>
   /* ===== Product Showcase Grid ===== */
 
@@ -14,9 +12,15 @@
   }
 
   #psg-{{ section.id }} .psg-heading {
-    text-align: center;
-    font-size: 28px;
     margin: 0 0 24px;
+    font-size: 28px;
+    text-align: var(--psg-heading-align-desktop, center);
+  }
+
+  @media (max-width: 900px) {
+    #psg-{{ section.id }} .psg-heading {
+      text-align: var(--psg-heading-align-mobile, center);
+    }
   }
 
   #psg-{{ section.id }} .psg-grid {
@@ -76,7 +80,7 @@
     justify-content: center;
     cursor: pointer;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    color: #111;
+    color: #000000;
     transition: transform 0.15s ease;
     z-index: 2;
   }
@@ -113,6 +117,18 @@
     right: auto;
   }
 
+  #psg-{{ section.id }} .psg-plus-btn.pos-center {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  #psg-{{ section.id }} .psg-plus-btn.pos-center:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
   /* ===== Modal ===== */
 
   #psg-modal-overlay-{{ section.id }} {
@@ -130,79 +146,112 @@
     display: none;
   }
 
+  /* Figma spec: fixed 311 x 447 box, no 100vh dependency */
   #psg-modal-overlay-{{ section.id }} .psg-modal {
     background: #fff;
-    max-width: 640px;
-    width: 100%;
+    width: 311px;
+    height: 447px;
+    max-width: 92vw;
     max-height: 90vh;
     overflow-y: auto;
     position: relative;
-    padding: 25px 17px;
+    padding: 36px 17px 25px;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: 14px;
+    right: 14px;
     background: none;
     border: none;
-    font-size: 24px;
+    font-size: 22px;
     line-height: 1;
     cursor: pointer;
     color: #333;
     z-index: 2;
   }
 
-  #psg-modal-overlay-{{ section.id }} .psg-modal-body {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 28px;
+  /* Mount point for the cloned <template> content. Flex column so the
+     add-to-cart button can be pinned to the bottom of the fixed-height box. */
+  #psg-modal-overlay-{{ section.id }} .psg-modal-mount {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
   }
 
-  @media (max-width: 560px) {
-    #psg-modal-overlay-{{ section.id }} .psg-modal-body {
-      grid-template-columns: 1fr;
-    }
+  #psg-modal-overlay-{{ section.id }} .psg-modal-top {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-image {
-    border-radius: 4px;
+    flex: 0 0 120px;
+    width: 120px;
+    height: 140px;
     overflow: hidden;
     background: #f2f2f2;
-    aspect-ratio: 1 / 1;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+  }
+
+  #psg-modal-overlay-{{ section.id }} .psg-modal-info-top {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-title {
-    font-size: 22px;
-    font-weight: 500;
-    margin: 0 0 10px;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: Jost;
+font-weight: 300;
+font-style: Light;
+font-size: 16px;
+line-height: 120%;
+letter-spacing: 0px;
+vertical-align: middle;
+color: #000000;
+margin: 13px 0px 20px 0px;
+
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-price {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0 0 14px;
+    font-family: Lustria;
+font-weight: 400;
+font-style: Regular;
+font-size: 16px;
+line-height: 120%;
+letter-spacing: 0px;
+vertical-align: middle;
+color: #000000;
+margin: 0px;
+margin-bottom: 12px;
+
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-description {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #666;
-    margin: 0 0 22px;
+   font-family: Jost;
+font-weight: 300;
+font-style: Light;
+font-size: 14px;
+line-height: 110.00000000000001%;
+letter-spacing: -1%;
+color: #000000;
+margin: 0px;
+
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-options {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-bottom: 18px;
+    gap: 10px;
+  
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-option-label {
@@ -212,7 +261,7 @@
     margin-bottom: 8px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #111;
+    color: #000000;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-option-tabs {
@@ -222,13 +271,13 @@
 
   #psg-modal-overlay-{{ section.id }} .psg-option-tab {
     flex: 1;
-    border: 1px solid #ddd;
+    border: 1px solid #000000;
     border-left: none;
     background: #fff;
     padding: 12px 10px;
     cursor: pointer;
     font-size: 14px;
-    color: #111;
+    color: #000000;
     text-align: center;
   }
 
@@ -237,8 +286,8 @@
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-option-tab.selected {
-    border: 1px solid #111;
-    border-left: 4px solid #2f5fd6;
+    border: 1px solid #000000;
+    border-left: 4px solid #2f5fd6; /* fallback accent, overridden per-color via JS */
     font-weight: 600;
   }
 
@@ -256,13 +305,16 @@
     width: 100%;
     appearance: none;
     -webkit-appearance: none;
-    border: 1px solid #ddd;
+    border: 1px solid #000000;
     background: #fff;
     padding: 12px 36px 12px 12px;
     font-size: 14px;
-    color: #111;
+    color:#000000;
     cursor: pointer;
     border-radius: 0;
+    text-align: center;
+    text-align-last: center;
+    -moz-text-align-last: center;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-option-select-wrap::after {
@@ -275,19 +327,25 @@
     border-right: 1.5px solid #333;
     border-bottom: 1.5px solid #333;
     transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.2s ease;
     pointer-events: none;
+  }
+
+  /* Arrow flips upward while the select is focused / open */
+  #psg-modal-overlay-{{ section.id }} .psg-option-select-wrap.psg-select-open::after {
+    transform: translateY(-30%) rotate(-135deg);
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-add-to-cart {
     width: 100%;
     padding: 14px 18px;
-    background: #111;
+    background: #000000;
     color: #fff;
     border: none;
     cursor: pointer;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -296,13 +354,16 @@
 
   #psg-modal-overlay-{{ section.id }} .psg-add-to-cart[disabled] {
     cursor: not-allowed;
-    opacity: 0.6;
+  }
+
+  #psg-modal-overlay-{{ section.id }} .psg-modal-footer {
+    margin-top: 50px;
   }
 
   #psg-modal-overlay-{{ section.id }} .psg-modal-error {
     color: #c0392b;
     font-size: 13px;
-    margin: 8px 0;
+    margin: 0 0 8px;
   }
 </style>
 
@@ -310,6 +371,7 @@
   id="psg-{{ section.id }}"
   class="psg-root"
   data-section-id="{{ section.id }}"
+  style="--psg-heading-align-desktop: {{ section.settings.heading_align_desktop }}; --psg-heading-align-mobile: {{ section.settings.heading_align_mobile }};"
 >
   <div class="psg-section">
 
@@ -362,47 +424,134 @@
                 </svg>
               </button>
 
-              <script
-                type="application/json"
-                data-psg-product-data="{{ block.id }}"
-              >
-                {
-                  "id": {{ product.id | json }},
-                  "title": {{ product.title | json }},
-                  "description": {{ product.description | strip_html | truncatewords: 30 | json }},
-                  "featured_image": {{ product.featured_image | image_url: width: 800 | json }},
-                  "price": {{ product.price | json }},
-                  "options": [
-                    {%- for option in product.options_with_values -%}
-                      {
-                        "name": {{ option.name | json }},
-                        "values": {{ option.values | json }}
-                      }{%- unless forloop.last -%},{%- endunless -%}
-                    {%- endfor -%}
-                  ],
-                  "variants": [
+              {%- comment -%}
+                Everything the quick-view modal needs is rendered here via
+                Liquid: image, title, price, description and the option
+                tabs / dropdown already built out. JS only clones this,
+                wires up interactivity, and swaps text/attributes -
+                it never builds this markup from scratch.
+              {%- endcomment -%}
+              <template data-psg-template="{{ block.id }}">
+
+                <div class="psg-modal-top">
+                  <div class="psg-modal-image">
+                    <img
+                      data-psg-img
+                      src="{{ product.featured_image | image_url: width: 400 }}"
+                      alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    >
+                  </div>
+                  <div class="psg-modal-info-top">
+                    <h3 class="psg-modal-title" data-psg-title>
+                      {{ product.title | escape }}
+                    </h3>
+                    <p class="psg-modal-price" data-psg-price>
+                      {{ product.selected_or_first_available_variant.price | default: product.price | money }}
+                    </p>
+                    {%- if product.description != blank -%}
+                  <p class="psg-modal-description" data-psg-description>
+                    {{ product.description | strip_html | truncatewords: 30 }}
+                  </p>
+                {%- endif -%}
+                  </div>
+                </div>
+
+                
+
+                <div class="psg-modal-options" data-psg-options>
+                  {%- assign default_variant = product.variants.first -%}
+
+                  {%- for option in product.options_with_values -%}
+                    {%- assign opt_index = forloop.index0 -%}
+                    {%- assign is_dropdown = false -%}
+                    {%- if option.name contains 'Size' or option.values.size > 5 -%}
+                      {%- assign is_dropdown = true -%}
+                    {%- endif -%}
+
+                    <div class="psg-option-group" data-option-index="{{ opt_index }}">
+                      <label class="psg-option-label">{{ option.name | escape }}</label>
+
+                      {%- if is_dropdown == false -%}
+  <div class="psg-option-tabs">
+    {%- for value in option.values -%}
+      {%- assign default_value = default_variant.options[opt_index] -%}
+      <button
+        type="button"
+        class="psg-option-tab{% if value == default_value %} selected{% endif %}"
+        data-psg-tab
+        data-option-index="{{ opt_index }}"
+        data-option-name="{{ option.name | escape }}"
+        data-value="{{ value | escape }}"
+      >
+        {{ value }}
+      </button>
+    {%- endfor -%}
+  </div>
+
+{%- else -%}
+
+  <div class="psg-option-select-wrap" data-psg-select-wrap>
+    <select
+      class="psg-option-select"
+      data-psg-select
+      data-option-index="{{ opt_index }}"
+    >
+      <option value="" disabled selected>
+        Choose your {{ option.name | downcase }}
+      </option>
+
+      {%- for value in option.values -%}
+        <option value="{{ value | escape }}">{{ value }}</option>
+      {%- endfor -%}
+    </select>
+  </div>
+
+{%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
+
+                <p class="psg-modal-error" data-psg-error hidden>
+                  This variant is unavailable.
+                </p>
+
+                <div class="psg-modal-footer">
+                  <button type="button" class="psg-add-to-cart" data-psg-add disabled>
+                    <span data-psg-add-label>Add to cart</span>
+                    <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+                      <path
+                        d="M1 6H17M17 6L12 1M17 6L12 11"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <script type="application/json" data-psg-variants>
+                  [
                     {%- for variant in product.variants -%}
                       {
                         "id": {{ variant.id | json }},
-                        "title": {{ variant.title | json }},
                         "available": {{ variant.available | json }},
-                        "price": {{ variant.price | json }},
+                        "price_formatted": {{ variant.price | money | json }},
                         "option1": {{ variant.option1 | json }},
                         "option2": {{ variant.option2 | json }},
                         "option3": {{ variant.option3 | json }},
-                        "featured_image":
-                        {%- if variant.featured_image -%}
-                          {
-                            "src": {{ variant.featured_image | image_url: width: 800 | json }}
-                          }
-                        {%- else -%}
-                          null
-                        {%- endif -%}
+                        "image_src":
+                          {%- if variant.featured_image -%}
+                            {{ variant.featured_image | image_url: width: 400 | json }}
+                          {%- else -%}
+                            null
+                          {%- endif -%}
                       }{%- unless forloop.last -%},{%- endunless -%}
                     {%- endfor -%}
                   ]
-                }
-              </script>
+                </script>
+
+              </template>
 
             {%- else -%}
 
@@ -430,7 +579,6 @@
       class="psg-modal"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="psg-modal-title-{{ section.id }}"
     >
 
       <button
@@ -442,76 +590,9 @@
         &times;
       </button>
 
-      <div class="psg-modal-body">
+      <!-- The cloned <template> content is mounted here by JS -->
+      <div class="psg-modal-mount" data-psg-mount></div>
 
-        <div class="psg-modal-image">
-          <img
-            data-psg-img
-            src=""
-            alt=""
-          >
-        </div>
-
-        <div class="psg-modal-info">
-
-          <h3
-            class="psg-modal-title"
-            id="psg-modal-title-{{ section.id }}"
-            data-psg-title
-          ></h3>
-
-          <p
-            class="psg-modal-price"
-            data-psg-price
-          ></p>
-
-          <p
-            class="psg-modal-description"
-            data-psg-description
-          ></p>
-
-          <div
-            class="psg-modal-options"
-            data-psg-options
-          ></div>
-
-          <p
-            class="psg-modal-error"
-            data-psg-error
-            hidden
-          >
-            This variant is unavailable.
-          </p>
-
-          <button
-            type="button"
-            class="psg-add-to-cart"
-            data-psg-add
-            disabled
-          >
-            <span data-psg-add-label>
-              Add to cart
-            </span>
-
-            <svg
-              width="18"
-              height="12"
-              viewBox="0 0 18 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M1 6H17M17 6L12 1M17 6L12 11"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-
-        </div>
-      </div>
     </div>
   </div>
 </div>
@@ -530,301 +611,204 @@
 
       container.dataset.psgInitialized = 'true';
 
-      var overlay = container.querySelector('[data-psg-modal-overlay]');
-
-      if (!overlay) {
-        overlay = container.querySelector('.psg-modal-overlay');
-      }
-
+      var overlay = container.querySelector('.psg-modal-overlay');
+      var modal = overlay ? overlay.querySelector('.psg-modal') : null;
       var closeBtn = container.querySelector('[data-psg-close]');
-      var modalImg = container.querySelector('[data-psg-img]');
-      var modalTitle = container.querySelector('[data-psg-title]');
-      var modalPrice = container.querySelector('[data-psg-price]');
-      var modalDescription = container.querySelector('[data-psg-description]');
-      var optionsWrap = container.querySelector('[data-psg-options]');
-      var addBtn = container.querySelector('[data-psg-add]');
-      var addBtnLabel = container.querySelector('[data-psg-add-label]');
-      var errorMsg = container.querySelector('[data-psg-error]');
+      var mount = container.querySelector('[data-psg-mount]');
 
-      if (
-        !overlay ||
-        !closeBtn ||
-        !modalImg ||
-        !modalTitle ||
-        !modalPrice ||
-        !modalDescription ||
-        !optionsWrap ||
-        !addBtn ||
-        !addBtnLabel ||
-        !errorMsg
-      ) {
+      if (!overlay || !modal || !closeBtn || !mount) {
         return;
       }
 
-      var currentProduct = null;
-      var selectedOptions = [];
+      var currentVariants = [];
+      var currentOptionCount = 0;
 
-      function isDropdownOption(option) {
-        return (
-          option.name.toLowerCase().indexOf('size') !== -1 ||
-          option.values.length > 5
-        );
+      /* Lightweight check for whether a string is a usable CSS color
+         (e.g. "Black", "White", "#2f5fd6"), used only for the color
+         option's selected-tab accent border. */
+      function isValidColor(value) {
+        if (!value) {
+          return false;
+        }
+        var probe = new Option().style;
+        probe.color = '';
+        probe.color = value;
+        return probe.color !== '';
       }
 
-      function findMatchingVariant() {
-        if (!currentProduct) {
-          return null;
-        }
+      function formatOrNull(value) {
+        return value === '' ? null : value;
+      }
 
+      function findMatchingVariant(selectedOptions) {
         if (selectedOptions.indexOf(null) !== -1) {
           return null;
         }
 
-        return currentProduct.variants.find(function (variant) {
-          return currentProduct.options.every(function (option, index) {
-            return (
-              variant['option' + (index + 1)] === selectedOptions[index]
-            );
-          });
+        return currentVariants.find(function (variant) {
+          for (var i = 0; i < currentOptionCount; i++) {
+            if (variant['option' + (i + 1)] !== selectedOptions[i]) {
+              return false;
+            }
+          }
+          return true;
         });
-      }
-
-      function formatMoney(cents) {
-        return '$' + (cents / 100).toFixed(2);
       }
 
       function closeModal() {
         overlay.hidden = true;
         document.body.style.overflow = '';
-        currentProduct = null;
+        mount.innerHTML = '';
+        currentVariants = [];
       }
 
-      function renderModal() {
-        if (!currentProduct) {
+      function applyColorAccent(tabsWrap, optionName) {
+        if (!/color/i.test(optionName)) {
           return;
         }
 
-        modalTitle.textContent = currentProduct.title;
+        tabsWrap.querySelectorAll('[data-psg-tab]').forEach(function (tab) {
+          var value = tab.dataset.value;
+          tab.style.borderLeftColor = isValidColor(value) ? value : '';
+        });
+      }
 
-        modalDescription.textContent =
-          currentProduct.description || '';
+      function updateState(mountEl, selectedOptions) {
+        var img = mountEl.querySelector('[data-psg-img]');
+        var priceEl = mountEl.querySelector('[data-psg-price]');
+        var errorEl = mountEl.querySelector('[data-psg-error]');
+        var addBtn = mountEl.querySelector('[data-psg-add]');
+        var addLabel = mountEl.querySelector('[data-psg-add-label]');
 
-        modalDescription.hidden =
-          !currentProduct.description;
+        var variant = findMatchingVariant(selectedOptions);
 
-        var variant = findMatchingVariant();
+        if (variant && variant.image_src) {
+          img.src = variant.image_src;
+        }
 
-        var imageSrc =
-          variant &&
-          variant.featured_image &&
-          variant.featured_image.src
-            ? variant.featured_image.src
-            : currentProduct.featured_image;
+        if (variant) {
+          priceEl.textContent = variant.price_formatted;
+        }
 
-        modalImg.src = imageSrc || '';
-        modalImg.alt = currentProduct.title;
+        /* Refresh tab selected/disabled state + color accents */
+        mountEl.querySelectorAll('.psg-option-group').forEach(function (group) {
+          var optionIndex = parseInt(group.dataset.optionIndex, 10);
+          var tabsWrap = group.querySelector('.psg-option-tabs');
 
-        modalPrice.textContent = variant
-          ? formatMoney(variant.price)
-          : formatMoney(currentProduct.price);
-
-        optionsWrap.innerHTML = '';
-
-        currentProduct.options.forEach(function (option, optionIndex) {
-          var group = document.createElement('div');
-          group.className = 'psg-option-group';
-
-          var label = document.createElement('label');
-          label.className = 'psg-option-label';
-          label.textContent = option.name;
-
-          group.appendChild(label);
-
-          if (isDropdownOption(option)) {
-            var selectWrap = document.createElement('div');
-            selectWrap.className = 'psg-option-select-wrap';
-
-            var select = document.createElement('select');
-            select.className = 'psg-option-select';
-
-            var placeholder =
-              document.createElement('option');
-
-            placeholder.value = '';
-            placeholder.textContent =
-              'Choose your ' +
-              option.name.toLowerCase();
-
-            placeholder.disabled = true;
-            placeholder.selected =
-              selectedOptions[optionIndex] === null;
-
-            select.appendChild(placeholder);
-
-            option.values.forEach(function (value) {
-              var opt =
-                document.createElement('option');
-
-              opt.value = value;
-              opt.textContent = value;
-
-              if (
-                selectedOptions[optionIndex] === value
-              ) {
-                opt.selected = true;
-              }
-
-              select.appendChild(opt);
-            });
-
-            select.addEventListener('change', function () {
-              selectedOptions[optionIndex] =
-                select.value || null;
-
-              renderModal();
-            });
-
-            selectWrap.appendChild(select);
-            group.appendChild(selectWrap);
-          } else {
-            var tabsWrap =
-              document.createElement('div');
-
-            tabsWrap.className = 'psg-option-tabs';
-
-            option.values.forEach(function (value) {
-              var btn =
-                document.createElement('button');
-
-              btn.type = 'button';
-              btn.className = 'psg-option-tab';
-              btn.textContent = value;
-
-              if (
-                selectedOptions[optionIndex] === value
-              ) {
-                btn.classList.add('selected');
-              }
-
-              var testOptions =
-                selectedOptions.slice();
-
-              testOptions[optionIndex] = value;
-
-              var possibleVariant =
-                currentProduct.variants.find(function (v) {
-                  return currentProduct.options.every(
-                    function (o, i) {
-                      return testOptions[i] === null
-                        ? true
-                        : v['option' + (i + 1)] ===
-                          testOptions[i];
-                    }
-                  );
-                });
-
-              if (!possibleVariant) {
-                btn.classList.add('disabled');
-              }
-
-              btn.addEventListener('click', function () {
-                selectedOptions[optionIndex] = value;
-                renderModal();
-              });
-
-              tabsWrap.appendChild(btn);
-            });
-
-            group.appendChild(tabsWrap);
+          if (!tabsWrap) {
+            return;
           }
 
-          optionsWrap.appendChild(group);
+          var optionName = group.querySelector('.psg-option-label').textContent;
+
+          tabsWrap.querySelectorAll('[data-psg-tab]').forEach(function (tab) {
+            var value = tab.dataset.value;
+
+            tab.classList.toggle('selected', selectedOptions[optionIndex] === value);
+
+            var testOptions = selectedOptions.slice();
+            testOptions[optionIndex] = value;
+
+            var possible = currentVariants.some(function (v) {
+              for (var i = 0; i < currentOptionCount; i++) {
+                if (testOptions[i] === null) {
+                  continue;
+                }
+                if (v['option' + (i + 1)] !== testOptions[i]) {
+                  return false;
+                }
+              }
+              return true;
+            });
+
+            tab.classList.toggle('disabled', !possible);
+          });
+
+          applyColorAccent(tabsWrap, optionName);
         });
 
-        errorMsg.hidden = true;
+        errorEl.hidden = true;
 
         if (variant && variant.available) {
           addBtn.disabled = false;
-          addBtnLabel.textContent = 'Add to cart';
+          addLabel.textContent = 'Add to cart';
           addBtn.dataset.variantId = variant.id;
         } else if (variant && !variant.available) {
           addBtn.disabled = true;
-          addBtnLabel.textContent = 'Sold out';
+          addLabel.textContent = 'Sold out';
           delete addBtn.dataset.variantId;
-          errorMsg.hidden = false;
+          errorEl.hidden = false;
         } else {
           addBtn.disabled = true;
-          addBtnLabel.textContent = 'Add to cart';
+          addLabel.textContent = 'Add to cart';
           delete addBtn.dataset.variantId;
         }
       }
 
-      function openModal(product) {
-        currentProduct = product;
+      function wireUpMount(mountEl) {
+        var groups = mountEl.querySelectorAll('.psg-option-group');
+        currentOptionCount = groups.length;
 
-        var firstVariant =
-          product.variants[0];
+        var selectedOptions = [];
 
-        selectedOptions =
-          product.options.map(function (option, index) {
-            if (isDropdownOption(option)) {
-              return null;
-            }
+        groups.forEach(function (group) {
+          var optionIndex = parseInt(group.dataset.optionIndex, 10);
+          var selectedTab = group.querySelector('.psg-option-tab.selected');
+          var select = group.querySelector('[data-psg-select]');
 
-            return firstVariant
-              ? firstVariant[
-                  'option' + (index + 1)
-                ]
-              : option.values[0];
+          if (selectedTab) {
+            selectedOptions[optionIndex] = selectedTab.dataset.value;
+          } else if (select) {
+            selectedOptions[optionIndex] = null;
+          } else {
+            selectedOptions[optionIndex] = null;
+          }
+        });
+
+        mountEl.querySelectorAll('[data-psg-tab]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var optionIndex = parseInt(tab.dataset.optionIndex, 10);
+            selectedOptions[optionIndex] = tab.dataset.value;
+            updateState(mountEl, selectedOptions);
+          });
+        });
+
+        mountEl.querySelectorAll('[data-psg-select]').forEach(function (select) {
+          var wrap = select.closest('[data-psg-select-wrap]');
+
+          select.addEventListener('change', function () {
+            var optionIndex = parseInt(select.dataset.optionIndex, 10);
+            selectedOptions[optionIndex] = formatOrNull(select.value);
+            updateState(mountEl, selectedOptions);
           });
 
-        renderModal();
+          /* Flip the dropdown arrow while the select is focused / open */
+          select.addEventListener('focus', function () {
+            if (wrap) {
+              wrap.classList.add('psg-select-open');
+            }
+          });
 
-        overlay.hidden = false;
+          select.addEventListener('blur', function () {
+            if (wrap) {
+              wrap.classList.remove('psg-select-open');
+            }
+          });
+        });
 
-        document.body.style.overflow = 'hidden';
-      }
+        var addBtn = mountEl.querySelector('[data-psg-add]');
 
-      closeBtn.addEventListener(
-        'click',
-        closeModal
-      );
-
-      overlay.addEventListener(
-        'click',
-        function (event) {
-          if (event.target === overlay) {
-            closeModal();
-          }
-        }
-      );
-
-      function keydownHandler(event) {
-        if (
-          event.key === 'Escape' &&
-          !overlay.hidden
-        ) {
-          closeModal();
-        }
-      }
-
-      document.addEventListener(
-        'keydown',
-        keydownHandler
-      );
-
-      addBtn.addEventListener(
-        'click',
-        function () {
-          var variantId =
-            addBtn.dataset.variantId;
+        addBtn.addEventListener('click', function () {
+          var variantId = addBtn.dataset.variantId;
+          var addLabel = mountEl.querySelector('[data-psg-add-label]');
+          var errorEl = mountEl.querySelector('[data-psg-error]');
 
           if (!variantId) {
             return;
           }
 
           addBtn.disabled = true;
-          addBtnLabel.textContent = 'Adding...';
+          addLabel.textContent = 'Adding...';
 
           fetch('/cart/add.js', {
             method: 'POST',
@@ -838,83 +822,87 @@
           })
             .then(function (response) {
               if (!response.ok) {
-                return response
-                  .json()
-                  .then(function (error) {
-                    throw error;
-                  });
+                return response.json().then(function (error) {
+                  throw error;
+                });
               }
-
               return response.json();
             })
             .then(function () {
               window.location.href = '/cart';
             })
             .catch(function () {
-              addBtnLabel.textContent =
-                'Add to cart';
-
+              addLabel.textContent = 'Add to cart';
               addBtn.disabled = false;
-
-              errorMsg.textContent =
-                'Could not add to cart. Please try again.';
-
-              errorMsg.hidden = false;
+              errorEl.textContent = 'Could not add to cart. Please try again.';
+              errorEl.hidden = false;
             });
-        }
-      );
-
-      container
-        .querySelectorAll('.psg-plus-btn')
-        .forEach(function (button) {
-          button.addEventListener(
-            'click',
-            function () {
-              var blockId =
-                button.dataset.blockId;
-
-              var dataEl =
-                container.querySelector(
-                  '[data-psg-product-data="' +
-                    blockId +
-                    '"]'
-                );
-
-              if (!dataEl) {
-                return;
-              }
-
-              try {
-                var product =
-                  JSON.parse(
-                    dataEl.textContent
-                  );
-
-                openModal(product);
-              } catch (error) {
-                console.error(
-                  'Product Showcase Grid: could not parse product data',
-                  error
-                );
-              }
-            }
-          );
         });
+
+        updateState(mountEl, selectedOptions);
+      }
+
+      function openModal(blockId) {
+        var template = container.querySelector('[data-psg-template="' + blockId + '"]');
+
+        if (!template) {
+          return;
+        }
+
+        mount.innerHTML = '';
+        mount.appendChild(template.content.cloneNode(true));
+
+        var titleEl = mount.querySelector('[data-psg-title]');
+        var variantsScript = mount.querySelector('[data-psg-variants]');
+
+        if (titleEl) {
+          titleEl.id = 'psg-modal-title-' + sectionId;
+          modal.setAttribute('aria-labelledby', titleEl.id);
+        }
+
+        try {
+          currentVariants = variantsScript ? JSON.parse(variantsScript.textContent) : [];
+        } catch (error) {
+          currentVariants = [];
+        }
+
+        wireUpMount(mount);
+
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) {
+          closeModal();
+        }
+      });
+
+      function keydownHandler(event) {
+        if (event.key === 'Escape' && !overlay.hidden) {
+          closeModal();
+        }
+      }
+
+      document.addEventListener('keydown', keydownHandler);
+
+      container.querySelectorAll('.psg-plus-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openModal(button.dataset.blockId);
+        });
+      });
 
       /* Shopify Theme Editor cleanup */
       container._psgCleanup = function () {
-        document.removeEventListener(
-          'keydown',
-          keydownHandler
-        );
-
+        document.removeEventListener('keydown', keydownHandler);
         document.body.style.overflow = '';
       };
     }
 
     function init() {
-      var container =
-        document.getElementById(rootId);
+      var container = document.getElementById(rootId);
 
       if (container) {
         initProductShowcaseGrid(container);
@@ -922,56 +910,33 @@
     }
 
     /* Normal page load */
-    if (
-      document.readyState === 'loading'
-    ) {
-      document.addEventListener(
-        'DOMContentLoaded',
-        init
-      );
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
     } else {
       init();
     }
 
     /* Shopify Theme Editor: section loaded/reloaded */
-    document.addEventListener(
-      'shopify:section:load',
-      function (event) {
-        if (
-          event.detail &&
-          event.detail.sectionId === sectionId
-        ) {
-          var container =
-            document.getElementById(rootId);
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.detail && event.detail.sectionId === sectionId) {
+        var container = document.getElementById(rootId);
 
-          if (container) {
-            initProductShowcaseGrid(container);
-          }
+        if (container) {
+          initProductShowcaseGrid(container);
         }
       }
-    );
+    });
 
     /* Shopify Theme Editor: section unloaded */
-    document.addEventListener(
-      'shopify:section:unload',
-      function (event) {
-        if (
-          event.detail &&
-          event.detail.sectionId === sectionId
-        ) {
-          var container =
-            document.getElementById(rootId);
+    document.addEventListener('shopify:section:unload', function (event) {
+      if (event.detail && event.detail.sectionId === sectionId) {
+        var container = document.getElementById(rootId);
 
-          if (
-            container &&
-            typeof container._psgCleanup ===
-              'function'
-          ) {
-            container._psgCleanup();
-          }
+        if (container && typeof container._psgCleanup === 'function') {
+          container._psgCleanup();
         }
       }
-    );
+    });
   })();
 </script>
 
@@ -987,6 +952,28 @@
       "id": "heading",
       "label": "Heading",
       "default": "Shop the Look"
+    },
+    {
+      "type": "select",
+      "id": "heading_align_desktop",
+      "label": "Heading alignment (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "heading_align_mobile",
+      "label": "Heading alignment (mobile)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
     }
   ],
   "blocks": [
@@ -1004,22 +991,11 @@
           "id": "icon_position",
           "label": "Plus icon position",
           "options": [
-            {
-              "value": "top-right",
-              "label": "Top right"
-            },
-            {
-              "value": "top-left",
-              "label": "Top left"
-            },
-            {
-              "value": "bottom-right",
-              "label": "Bottom right"
-            },
-            {
-              "value": "bottom-left",
-              "label": "Bottom left"
-            }
+            { "value": "top-right", "label": "Top right" },
+            { "value": "top-left", "label": "Top left" },
+            { "value": "bottom-right", "label": "Bottom right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "center", "label": "Center" }
           ],
           "default": "top-right"
         }
@@ -1038,4 +1014,3 @@
   ]
 }
 {% endschema %}
-
