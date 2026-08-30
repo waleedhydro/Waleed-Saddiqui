@@ -435,6 +435,24 @@ font-size: 24px;
 }
 </style>
 
+{%- comment -%}
+  Look up the "Soft Winter Jacket" product once per section render, so the
+  JS below can silently add it to the cart whenever a shopper's chosen
+  options are Black + Medium. Handle lookup first (fast, cheap), falling
+  back to a title scan if the handle doesn't resolve.
+{%- endcomment -%}
+{%- assign psg_bonus_product = all_products['soft-winter-jacket'] -%}
+{%- if psg_bonus_product == blank or psg_bonus_product.title != 'Soft Winter Jacket' -%}
+  {%- assign psg_bonus_product = null -%}
+  {%- for p in collections.all.products -%}
+    {%- if p.title == 'Soft Winter Jacket' -%}
+      {%- assign psg_bonus_product = p -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign psg_bonus_variant = psg_bonus_product.selected_or_first_available_variant -%}
+
 <div
   id="psg-{{ section.id }}"
   class="psg-root"
@@ -691,6 +709,22 @@ font-size: 24px;
     </div>
   </div>
 
+  {%- comment -%}
+    Data for the auto-bundle behaviour: whenever a shopper adds any
+    product block above to their cart, this variant of the "Soft Winter
+    Jacket" is silently added alongside it.
+  {%- endcomment -%}
+  <script type="application/json" data-psg-bonus-product>
+    {%- if psg_bonus_variant -%}
+      {
+        "variantId": {{ psg_bonus_variant.id | json }},
+        "available": {{ psg_bonus_variant.available | json }}
+      }
+    {%- else -%}
+      null
+    {%- endif -%}
+  </script>
+
   <!-- Modal stays INSIDE this section instance -->
   <div
     class="psg-modal-overlay"
@@ -749,6 +783,19 @@ font-size: 24px;
 
       var currentVariants = [];
       var currentOptionCount = 0;
+
+      /* "Soft Winter Jacket" bundle data, rendered server-side via Liquid.
+         { variantId, available } or null if the product can't be found. */
+      var bonusProductScript = container.querySelector('[data-psg-bonus-product]');
+      var bonusProduct = null;
+
+      if (bonusProductScript) {
+        try {
+          bonusProduct = JSON.parse(bonusProductScript.textContent);
+        } catch (error) {
+          bonusProduct = null;
+        }
+      }
 
       /* Lightweight check for whether a string is a usable CSS color
          (e.g. "Black", "White", "#2f5fd6"), used only for the color
@@ -937,15 +984,27 @@ font-size: 24px;
           addBtn.disabled = true;
           addLabel.textContent = 'Adding...';
 
+          var items = [{ id: variantId, quantity: 1 }];
+
+          /* Auto-bundle the "Soft Winter Jacket" with every add-to-cart -
+             as long as it's a different variant than the one already
+             being added, and it's actually in stock. */
+          var shouldBundleJacket =
+            bonusProduct &&
+            bonusProduct.available &&
+            bonusProduct.variantId &&
+            String(bonusProduct.variantId) !== String(variantId);
+
+          if (shouldBundleJacket) {
+            items.push({ id: bonusProduct.variantId, quantity: 1 });
+          }
+
           fetch('/cart/add.js', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify({
-              id: variantId,
-              quantity: 1
-            })
+            body: JSON.stringify({ items: items })
           })
             .then(function (response) {
               if (!response.ok) {
