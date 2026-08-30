@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Gift Guide Hero Section
+   ========================================================================== */
+
+.gift-guide-section {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.gg-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ---------------- TOP BAR ---------------- */
+.gg-topbar {
+  background: var(--top-bg, #f4f4f4);
+  width: 100%;
+}
+
+.gg-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.gg-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.gg-logo img {
+  display: block;
+  max-height: 26px;
+  width: auto;
+}
+
+.gg-logo-mobile {
+  display: none;
+}
+
+.gg-topbar-center {
+  flex: 2;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-color, #333);
+  letter-spacing: 0.2px;
+}
+
+.gg-topbar-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gg-topbar-btn,
+.gg-shopnow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--btn-bg, #000);
+  color: var(--btn-text, #fff);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 12px 20px;
+  border: 1px solid var(--btn-bg, #000);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gg-topbar-btn .gg-arrow-icon,
+.gg-shopnow-btn .gg-arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.gg-topbar-btn:hover,
+.gg-shopnow-btn:hover {
+  background: transparent;
+  color: var(--btn-bg, #000);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.gg-topbar-btn:hover .gg-arrow-icon,
+.gg-shopnow-btn:hover .gg-arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Hamburger (hidden on desktop) */
+.gg-hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: #111;
+}
+
+.gg-hamburger-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.gg-line {
+  transform-origin: center;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.gg-menu-open .gg-line-top {
+  transform: translateY(6px) rotate(45deg);
+}
+.gg-menu-open .gg-line-mid {
+  opacity: 0;
+}
+.gg-menu-open .gg-line-bottom {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile dropdown panel */
+.gg-mobile-dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: var(--top-bg, #f4f4f4);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.gg-mobile-dropdown-inner {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.gg-mobile-dropdown-text {
+  font-size: 14px;
+  color: var(--text-color, #333);
+  margin: 0;
+}
+
+.gg-mobile-dropdown-btn {
+  align-self: flex-start;
+}
+
+/* ---------------- HERO MAIN ---------------- */
+.gg-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.gg-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+  max-width: 480px;
+}
+
+.gg-title {
+  font-size: 70px;
+  line-height: 1.05;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: var(--title-color, #111);
+}
+
+.gg-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-color, #333);
+  margin-bottom: 28px;
+}
+
+.gg-description p {
+  margin: 0;
+}
+
+.gg-hero-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.gg-img-desktop {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.gg-img-mobile {
+  display: none;
+}
+
+.gg-shopnow-btn-mobile {
+  display: none;
+}
+
+/* ---------------- BOTTOM BAR ---------------- */
+.gg-bottom-bar {
+  background: #111;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.gg-bottom-bar p {
+  margin: 0;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MOBILE (<= 749px)
+   ========================================================================== */
+@media screen and (max-width: 749px) {
+  .gg-container {
+    padding: 0 16px;
+  }
+
+  /* Top bar: hamburger left, logo center */
+  .gg-topbar-inner {
+    height: 56px;
+    position: relative;
+  }
+
+  .gg-topbar-left {
+    flex: none;
+    position: static;
+  }
+
+  .gg-hamburger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gg-logo-desktop {
+    display: none;
+  }
+
+  .gg-logo-mobile {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .gg-topbar-center,
+  .gg-topbar-right {
+    display: none;
+  }
+
+  /* Hero: stacked layout - title/desc first, then image with button on top */
+  .gg-hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: unset;
+    padding-top: 32px;
+    padding-bottom: 0;
+  }
+
+  .gg-hero-content {
+    position: static;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .gg-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+
+  .gg-description {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+
+  /* Hide desktop-only inline button, show the one over the image instead */
+  .gg-hero-content .gg-shopnow-btn {
+    display: none;
+  }
+
+  .gg-hero-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+  }
+
+  .gg-img-desktop {
+    display: none;
+  }
+
+  .gg-img-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gg-shopnow-btn-mobile {
+    display: inline-flex;
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    animation: gg-pulse 2.4s ease-in-out infinite;
+  }
+
+  .gg-shopnow-btn-mobile:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  .gg-bottom-bar p {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+}
+
+@keyframes gg-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(0, 0, 0, 0);
+  }
+}

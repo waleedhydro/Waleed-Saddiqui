@@ -1,0 +1,880 @@
+<style>
+    /* ==========================================================================
+   Gift Guide Hero Section
+   ========================================================================== */
+
+.gift-guide-section {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.gg-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 50px;
+}
+
+/* ---------------- TOP BAR ---------------- */
+.gg-topbar {
+  background: var(--top-bg, #F5F5F5);
+  width: 100%;
+}
+
+.gg-topbar-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.gg-topbar-left {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 14px;
+ 
+}
+
+.gg-logo img {
+  display: block;
+  max-height: 26px;
+  width: auto;
+}
+
+.gg-logo-mobile {
+  display: none;
+}
+
+.gg-topbar-center {
+  
+  align-self: center;
+  color: var(--text-color, #000000);
+  letter-spacing: 0.2px;
+  font-family: Jost;
+font-weight: 400;
+font-style: Regular;
+font-size: 16px;
+line-height: 13.42px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+
+}
+
+.gg-topbar-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.gg-topbar-btn,
+.gg-shopnow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 29px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--btn-bg, #000000);
+  color: var(--btn-text, #fff);
+  text-decoration: none;
+  padding: 14px 25px 14px 55px;
+  border: 1px solid var(--btn-bg, #000);
+  box-sizing: border-box;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: Jost;
+font-weight: 400;
+font-size: 16px;
+line-height: 20.48px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+text-transform: uppercase;
+
+}
+
+.gg-topbar-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--top-btn-bg, #FFF544);
+  color: var(--top-btn-text, #000000);
+  border-color: var(--top-btn-bg, #FFF544);
+  height: 100%;
+  align-self: stretch;
+  padding: 14px 28px;
+  font-family: Jost;
+font-weight: 400;
+font-size: 16px;
+line-height: 20.48px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+text-transform: uppercase;
+display: flex;
+    gap: 18px;
+
+}
+
+/* Keep the text and arrow above the sweeping fill layer, and let their
+   color animate smoothly (SVG uses fill="currentColor" so it tracks it) */
+.gg-topbar-btn span,
+.gg-topbar-btn svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* The sweeping fill layer: hidden (0 width) by default, grows from the
+   left edge to the right edge smoothly on hover */
+.gg-topbar-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--btn-bg, #000000);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+}
+
+.gg-topbar-btn .gg-arrow-icon,
+.gg-shopnow-btn .gg-arrow-icon {
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+
+}
+
+.gg-topbar-btn:hover {
+  color:  #fff;
+  border-color: var(--btn-bg, #000000);
+}
+
+.gg-topbar-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.gg-topbar-btn:hover .gg-arrow-icon {
+  transform: translateX(4px);
+ 
+}
+
+.gg-shopnow-btn:hover {
+  background: transparent;
+  color: var(--btn-bg, #000);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.gg-shopnow-btn:hover .gg-arrow-icon {
+  transform: translateX(4px);
+   filter: brightness(0);
+}
+
+
+
+/* Hamburger (hidden on desktop) */
+.gg-hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: #111;
+}
+
+.gg-hamburger-icon {
+  width: 18px;
+  height: 24px;
+}
+
+/* Menu / Close icon swap (real SVG icons, no CSS transform hacks) */
+.gg-icon-menu {
+  display: block;
+}
+
+.gg-icon-close {
+  display: none;
+}
+
+.gg-menu-open .gg-icon-menu {
+  display: none;
+}
+
+.gg-menu-open .gg-icon-close {
+  display: block;
+  width: 13px;
+}
+
+/* Mobile dropdown panel */
+.gg-mobile-dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: var(--top-bg, #f4f4f4);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.gg-mobile-dropdown-inner {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.gg-mobile-dropdown-text {
+ 
+  color: var(--text-color, #000000);
+  margin: 0;
+  font-family: Jost;
+font-weight: 400;
+font-size: 16px;
+leading-trim: NONE;
+line-height: 13.42px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+
+}
+
+.gg-mobile-dropdown-btn {
+  align-self: center;
+}
+
+/* ---------------- HERO MAIN ---------------- */
+/* The image is the main block; the text content sits absolutely
+   on top of it, positioned in the artwork's empty left-side space. */
+.gg-hero {
+  position: relative;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.gg-hero-image {
+  position: relative;
+  width: 100%;
+}
+
+.gg-img-desktop {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gg-hero-content {
+  position: absolute;
+  left: 70px;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--content-max-width, 480px);
+  pointer-events: none;
+}
+
+.gg-hero-content > * {
+  pointer-events: auto;
+}
+
+.gg-content-pos-top {
+  top: 40px;
+}
+
+.gg-content-pos-center {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gg-content-pos-bottom {
+  bottom: 40px;
+}
+
+.gg-title {
+  
+  margin: 0 0 50px;
+  color: var(--title-color, #000000);
+  font-family: Jost;
+font-weight: 500;
+font-size: 70px;
+line-height: 100%;
+letter-spacing: 0px;
+vertical-align: middle;
+
+}
+
+.gg-description {
+  color: var(--text-color, #000000);
+  margin-bottom: 50px;
+  font-family: Jost;
+font-weight: 400;
+font-style: Regular;
+font-size: 20px;
+line-height: 140%;
+letter-spacing: 0px;
+vertical-align: middle;
+
+}
+
+.gg-description p {
+  margin: 0;
+}
+
+/* Mobile description is hidden on desktop by default; desktop description
+   is hidden on mobile inside the mobile media query below. */
+.gg-description-mobile {
+  display: none;
+}
+
+.gg-img-mobile {
+  display: none;
+}
+
+.gg-shopnow-btn-mobile {
+  display: none;
+}
+
+/* ---------------- BOTTOM BAR ---------------- */
+.gg-bottom-bar {
+  background: #F5F5F5;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+.gg-bottom-bar p {
+  margin: 0;
+  color: #000000;
+  font-family: Jost;
+font-weight: 400;
+font-style: Regular;
+font-size: 16px;
+line-height: 13.42px;
+letter-spacing: 0px;
+vertical-align: middle;
+
+}
+
+/* ==========================================================================
+   MOBILE (<= 749px)
+   ========================================================================== */
+@media screen and (max-width: 749px) {
+  .gg-topbar-btn:hover {
+    color: #fff;
+    border-color: inherit;
+  }
+
+  .gg-topbar-btn:hover::before {
+    transform: none;
+  }
+
+  .gg-topbar-btn:hover .gg-arrow-icon {
+    transform: none;
+  }
+
+  .gg-shopnow-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .gg-shopnow-btn:hover .gg-arrow-icon {
+    transform: none;
+    filter: none;
+  }
+
+  .gg-container {
+    padding: 0 16px;
+  }
+
+  /* Top bar: hamburger left, logo center */
+  .gg-topbar-inner {
+    height: 65px;
+    position: relative;
+  }
+
+  .gg-topbar-left {
+    flex: none;
+    position: static;
+  }
+
+  .gg-hamburger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gg-logo-desktop {
+    display: none;
+  }
+
+  .gg-logo-mobile {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .gg-topbar-center,
+  .gg-topbar-right {
+    display: none;
+  }
+
+  /* Hero: stacked layout - title/desc first, then image with button on top */
+  .gg-hero {
+    padding-top: 59px;
+    padding-bottom: 0;
+  }
+
+  .gg-hero-content {
+    position: static;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    margin-bottom: 18px;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .gg-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+
+  .gg-description {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+
+  /* Swap desktop/mobile description on small screens */
+  .gg-description-desktop {
+    display: none;
+  }
+
+  .gg-description-mobile {
+    display: block;
+  }
+
+  /* Hide desktop-only inline button, show the one over the image instead */
+  .gg-hero-content .gg-shopnow-btn {
+    display: none;
+  }
+
+  .gg-hero-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+  }
+
+  .gg-img-desktop {
+    display: none;
+  }
+
+  .gg-img-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gg-shopnow-btn-mobile {
+    display: inline-flex;
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    animation: gg-pulse 2.4s ease-in-out infinite;
+  }
+
+  .gg-shopnow-btn-mobile:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  .gg-bottom-bar p {
+    font-size: 14px;
+        letter-spacing: 0px;
+        padding: 10px 0px;
+}
+
+@keyframes gg-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(0, 0, 0, 0);
+  }
+}
+
+    </style>
+
+<div class="gift-guide-{{ section.id }} gift-guide-section" style="--title-color:{{ section.settings.title_color }};--text-color:{{ section.settings.text_color }};--btn-bg:{{ section.settings.button_bg }};--btn-text:{{ section.settings.button_text_color }};--top-bg:{{ section.settings.topbar_bg }};--top-btn-bg:{{ section.settings.topbar_button_bg }};--top-btn-text:{{ section.settings.topbar_button_text_color }};--content-max-width:{{ section.settings.content_max_width }}px;">
+
+  <!-- TOP BAR -->
+  <div class="gg-topbar">
+    <div class="gg-topbar-inner gg-container">
+
+      <div class="gg-topbar-left">
+        {%- if section.settings.logo_image != blank -%}
+          <a href="{{ shop.url }}" class="gg-logo gg-logo-desktop">
+            <img src="{{ section.settings.logo_image | image_url: width: 300 }}" alt="{{ shop.name }}" loading="lazy">
+          </a>
+        {%- endif -%}
+
+        <button type="button" class="gg-hamburger-btn" aria-label="Toggle menu" aria-expanded="false" data-gg-hamburger>
+         
+<svg class="gg-hamburger-icon gg-icon-menu" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 6H19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 1H19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 11H19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+         
+<svg class="gg-hamburger-icon gg-icon-close" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 13.9994L13.7279 1.2715" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 1L13.7279 13.7279" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </button>
+
+        {%- if section.settings.logo_image != blank -%}
+          <a href="{{ shop.url }}" class="gg-logo gg-logo-mobile">
+            <img src="{{ section.settings.logo_image | image_url: width: 220 }}" alt="{{ shop.name }}" loading="lazy">
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.top_bar_text != blank -%}
+        <div class="gg-topbar-center">{{ section.settings.top_bar_text }}</div>
+      {%- endif -%}
+
+      <div class="gg-topbar-right">
+        {%- if section.settings.top_bar_button_text != blank -%}
+          <a href="{{ section.settings.top_bar_button_link | default: '#' }}" class="gg-topbar-btn">
+            <span>{{ section.settings.top_bar_button_text }}</span>
+           
+<svg width="26" height="12" viewBox="0 0 26 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.75 4.77298L7.37629e-08 4.77298L-7.37629e-08 6.27298L0.75 6.27298L0.75 4.77298ZM25.2803 6.05331C25.5732 5.76042 25.5732 5.28554 25.2803 4.99265L20.5074 0.21968C20.2145 -0.073213 19.7396 -0.0732131 19.4467 0.21968C19.1538 0.512574 19.1538 0.987447 19.4467 1.28034L23.6893 5.52298L19.4467 9.76562C19.1538 10.0585 19.1538 10.5334 19.4467 10.8263C19.7396 11.1192 20.2145 11.1192 20.5074 10.8263L25.2803 6.05331ZM0.75 6.27298L24.75 6.27298L24.75 4.77298L0.75 4.77298L0.75 6.27298Z" fill="currentColor"/>
+</svg>
+
+          </a>
+        {%- endif -%}
+      </div>
+
+    </div>
+
+    <!-- MOBILE DROPDOWN (opens smoothly under top bar) -->
+    <div class="gg-mobile-dropdown" data-gg-dropdown>
+      <div class="gg-mobile-dropdown-inner">
+        {%- if section.settings.mobile_dropdown_text != blank -%}
+          <p class="gg-mobile-dropdown-text">{{ section.settings.mobile_dropdown_text }}</p>
+        {%- endif -%}
+        {%- if section.settings.top_bar_button_text != blank -%}
+          <a href="{{ section.settings.top_bar_button_link | default: '#' }}" class="gg-topbar-btn gg-mobile-dropdown-btn">
+            <span>{{ section.settings.top_bar_button_text }}</span>
+           
+<svg width="26" height="12" viewBox="0 0 26 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.75 4.77298L7.37629e-08 4.77298L-7.37629e-08 6.27298L0.75 6.27298L0.75 4.77298ZM25.2803 6.05331C25.5732 5.76042 25.5732 5.28554 25.2803 4.99265L20.5074 0.21968C20.2145 -0.073213 19.7396 -0.0732131 19.4467 0.21968C19.1538 0.512574 19.1538 0.987447 19.4467 1.28034L23.6893 5.52298L19.4467 9.76562C19.1538 10.0585 19.1538 10.5334 19.4467 10.8263C19.7396 11.1192 20.2145 11.1192 20.5074 10.8263L25.2803 6.05331ZM0.75 6.27298L24.75 6.27298L24.75 4.77298L0.75 4.77298L0.75 6.27298Z" fill="currentColor"/>
+</svg>
+
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HERO -->
+  <div class="gg-hero gg-container">
+
+    <div class="gg-hero-content gg-content-pos-{{ section.settings.content_vertical_position }}">
+      {%- if section.settings.title != blank -%}
+        <h1 class="gg-title">{{ section.settings.title }}</h1>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="gg-description gg-description-desktop">{{ section.settings.description }}</div>
+      {%- endif -%}
+      {%- if section.settings.mobile_description != blank -%}
+        <div class="gg-description gg-description-mobile">{{ section.settings.mobile_description }}</div>
+      {%- elsif section.settings.description != blank -%}
+        <div class="gg-description gg-description-mobile">{{ section.settings.description }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_text != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="gg-shopnow-btn">
+          <span>{{ section.settings.button_text }}</span>
+         
+
+<svg class="gg-arrow-icon" width="27" height="12" viewBox="0 0 27 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.75 4.77295L7.83954e-08 4.77295L-7.83954e-08 6.27295L0.75 6.27295L0.75 4.77295ZM26.7876 6.05328C27.0805 5.76039 27.0805 5.28551 26.7876 4.99262L22.0146 0.21965C21.7217 -0.0732435 21.2468 -0.0732435 20.9539 0.21965C20.6611 0.512543 20.6611 0.987417 20.9539 1.28031L25.1966 5.52295L20.9539 9.76559C20.6611 10.0585 20.6611 10.5334 20.9539 10.8263C21.2468 11.1191 21.7217 11.1191 22.0146 10.8263L26.7876 6.05328ZM0.75 6.27295L26.2572 6.27295L26.2572 4.77295L0.75 4.77295L0.75 6.27295Z" fill="white"/>
+</svg>
+
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="gg-hero-image">
+      {%- if section.settings.desktop_image != blank -%}
+        <img
+          class="gg-img-desktop"
+          src="{{ section.settings.desktop_image | image_url: width: 1600 }}"
+          srcset="{{ section.settings.desktop_image | image_url: width: 800 }} 800w,
+                  {{ section.settings.desktop_image | image_url: width: 1200 }} 1200w,
+                  {{ section.settings.desktop_image | image_url: width: 1600 }} 1600w"
+          alt="{{ section.settings.desktop_image.alt | default: section.settings.title }}"
+          loading="lazy">
+      {%- endif -%}
+
+      {%- if section.settings.mobile_image != blank -%}
+        <img
+          class="gg-img-mobile"
+          src="{{ section.settings.mobile_image | image_url: width: 900 }}"
+          srcset="{{ section.settings.mobile_image | image_url: width: 500 }} 500w,
+                  {{ section.settings.mobile_image | image_url: width: 700 }} 700w,
+                  {{ section.settings.mobile_image | image_url: width: 900 }} 900w"
+          alt="{{ section.settings.mobile_image.alt | default: section.settings.title }}"
+          loading="lazy">
+      {%- endif -%}
+
+      {%- if section.settings.mobile_button_text != blank -%}
+        <a href="{{ section.settings.mobile_button_link | default: section.settings.button_link | default: '#' }}" class="gg-shopnow-btn gg-shopnow-btn-mobile">
+          <span>{{ section.settings.mobile_button_text }}</span>
+         
+<svg class="gg-arrow-icon" width="27" height="12" viewBox="0 0 27 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.75 4.77295L7.83954e-08 4.77295L-7.83954e-08 6.27295L0.75 6.27295L0.75 4.77295ZM26.7876 6.05328C27.0805 5.76039 27.0805 5.28551 26.7876 4.99262L22.0146 0.21965C21.7217 -0.0732435 21.2468 -0.0732435 20.9539 0.21965C20.6611 0.512543 20.6611 0.987417 20.9539 1.28031L25.1966 5.52295L20.9539 9.76559C20.6611 10.0585 20.6611 10.5334 20.9539 10.8263C21.2468 11.1191 21.7217 11.1191 22.0146 10.8263L26.7876 6.05328ZM0.75 6.27295L26.2572 6.27295L26.2572 4.77295L0.75 4.77295L0.75 6.27295Z" fill="white"/>
+</svg>
+
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+
+  <!-- BOTTOM TEXT BAR -->
+  {%- if section.settings.bottom_text != blank -%}
+    <div class="gg-bottom-bar">
+      <p>{{ section.settings.bottom_text }}</p>
+    </div>
+  {%- endif -%}
+
+</div>
+
+<script>
+  (function () {
+    var section = document.currentScript.closest('.gift-guide-section') || document.querySelector('.gift-guide-{{ section.id }}');
+    if (!section) return;
+    var btn = section.querySelector('[data-gg-hamburger]');
+    var dropdown = section.querySelector('[data-gg-dropdown]');
+    if (!btn || !dropdown) return;
+
+    btn.addEventListener('click', function () {
+      var isOpen = section.classList.toggle('gg-menu-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      if (isOpen) {
+        dropdown.style.maxHeight = dropdown.scrollHeight + 'px';
+      } else {
+        dropdown.style.maxHeight = '0px';
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (section.classList.contains('gg-menu-open')) {
+        dropdown.style.maxHeight = dropdown.scrollHeight + 'px';
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Gift Guide Hero",
+  "tag": "section",
+  "class": "gift-guide-hero-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top Bar"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo (desktop left / mobile center)"
+    },
+    {
+      "type": "text",
+      "id": "top_bar_text",
+      "label": "Top bar text (desktop center)",
+      "default": "Find the ideal gift for your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "top_bar_button_text",
+      "label": "Top bar button text",
+      "default": "Choose Gift"
+    },
+    {
+      "type": "url",
+      "id": "top_bar_button_link",
+      "label": "Top bar button link"
+    },
+    {
+      "type": "textarea",
+      "id": "mobile_dropdown_text",
+      "label": "Mobile dropdown text",
+      "default": "Get started with your \"Mi Solo\" kit"
+    },
+    {
+      "type": "color",
+      "id": "topbar_bg",
+      "label": "Top bar background",
+      "default": "#F4F4F4"
+    },
+    {
+      "type": "color",
+      "id": "topbar_button_bg",
+      "label": "Top bar button background",
+      "default": "#F5FF5C"
+    },
+    {
+      "type": "color",
+      "id": "topbar_button_text_color",
+      "label": "Top bar button text color",
+      "default": "#111111"
+    },
+
+    {
+      "type": "header",
+      "content": "Hero Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+
+    {
+      "type": "header",
+      "content": "Hero Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description (desktop)",
+      "default": "<p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "mobile_description",
+      "label": "Description (mobile)",
+      "info": "Optional. If left blank, the desktop description above will be used on mobile too."
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Description color",
+      "default": "#333333"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical_position",
+      "label": "Text position over image (desktop)",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Text block max width (desktop)",
+      "min": 320,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 480
+    },
+
+    {
+      "type": "header",
+      "content": "Shop Now Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text (desktop)",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "mobile_button_text",
+      "label": "Button text (mobile, over image)",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "mobile_button_link",
+      "label": "Button link (mobile)"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+
+    {
+      "type": "header",
+      "content": "Bottom Bar"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "Bottom bar text",
+      "default": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Guide Hero",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}
